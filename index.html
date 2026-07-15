@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#020817" />
+    <meta name="description" content="PolyPilot Telegram Mini App" />
+    <title>PolyPilot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+    <main class="app-shell">
+      <header class="topbar">
+        <button class="brand-button" data-open-page="home" aria-label="PolyPilot home">
+          <span class="logo"><i></i><b></b></span><span><strong>PolyPilot</strong><small>Prediction intelligence</small></span>
+        </button>
+        <button class="balance-chip" data-open-funds><small>DEMO BALANCE</small><strong id="headerBalance">$5,000</strong></button>
+      </header>
+
+      <section class="page active" data-page="home">
+        <article class="profile-hero panel">
+          <div class="profile-line">
+            <span class="avatar" id="avatarInitial">T</span>
+            <div class="identity"><p>WELCOME BACK</p><h1 id="profileName">Trader</h1><small id="profileUsername">Telegram user</small></div>
+            <button class="notification" id="notificationButton" aria-label="Notifications">!</button>
+          </div>
+          <div class="plan-line"><span id="homePlan">FREE PLAN</span><p id="planMessage">3-day Demo access is active</p><button id="subscriptionButton">Manage</button></div>
+        </article>
+
+        <div class="home-heading"><div><p class="eyebrow">YOUR ACCOUNT</p><h2>Demo portfolio</h2></div><span class="live-pill"><i></i> SIMULATED</span></div>
+        <article class="account-card">
+          <button class="account-main balance-open" data-open-funds><span>AVAILABLE BALANCE</span><strong id="homeBalance">$5,000.00</strong><small>Tap balance to add virtual funds</small></button>
+          <div class="account-stats"><p><span>Portfolio</span><b id="portfolioValue">$5,000.00</b></p><p><span>Total P&amp;L</span><b id="homePnl" class="positive">$0.00</b></p><p><span>Open</span><b id="homeOpenCount">0</b></p></div>
+          <div class="account-actions"><button class="primary" data-open-page="demo">Explore all markets</button></div>
+        </article>
+
+        <div class="home-heading section-gap"><div><p class="eyebrow">MY DEMO MARKETS</p><h2>Your positions</h2></div><span class="settlement-state" id="settlementState">Checking results...</span></div>
+        <div class="home-position-list" id="homePositionList"></div>
+        <div class="home-position-empty" id="homePositionEmpty"><span>+</span><div><b>No positions yet</b><small>Choose any market and buy YES or NO.</small></div><button data-open-page="demo">Explore</button></div>
+
+        <article class="usage-card panel">
+          <div><p class="eyebrow">PLAN STATUS</p><h3 id="usageTitle">Free Demo Trial</h3><small id="usageDescription">Unlimited paper trading during your first 3 days.</small></div>
+          <div class="usage-progress"><i id="trialProgress"></i></div><p><span>Demo access</span><b id="trialRemaining">3 days left</b></p>
+        </article>
+
+        <div class="support-row"><button id="supportButton">Support <b>@xtkez</b></button><span>PolyPilot v1.0 Beta</span></div>
+      </section>
+
+      <section class="page" data-page="demo">
+        <div class="page-title"><div><p class="eyebrow">PAPER TRADING</p><h1>Demo Markets</h1><p>Trade real market probabilities with virtual funds.</p></div><span class="mini-balance" id="demoPageBalance">$5,000</span></div>
+        <label class="search-box"><span aria-hidden="true">S</span><input id="marketSearch" type="search" placeholder="Search markets" autocomplete="off" /><button id="clearSearch" aria-label="Clear search">x</button></label>
+        <div class="category-scroll" id="marketCategories">
+          <button class="active" data-category="trending">Trending</button><button data-category="crypto">Crypto</button><button data-category="politics">Politics</button><button data-category="sports">Sports</button><button data-category="tech">Tech</button>
+        </div>
+        <div class="market-status"><p><i></i><span id="marketSource">Connecting to markets...</span></p><button id="refreshMarkets">Refresh</button></div>
+        <div class="market-list" id="marketList"></div>
+        <div class="market-loading" id="marketLoading"><i></i><i></i><i></i><span>Loading markets</span></div>
+        <div class="market-empty hidden" id="marketEmpty"><b>No markets found</b><p>Try a shorter search or another category.</p></div>
+        <button class="load-more hidden" id="loadMoreMarkets">Load more markets</button>
+      </section>
+
+      <section class="page" data-page="market">
+        <div class="nft-screen">
+          <p class="eyebrow">POLYPILOT COLLECTIBLES</p>
+          <div class="nft-orbit"><span class="logo nft-logo"><i></i><b></b></span><i></i><i></i><i></i></div>
+          <span class="coming">COMING SOON</span><h1>PolyPilot NFT Market</h1><p>Signal collectibles, exclusive trader identities and future loyalty rewards.</p>
+          <div class="nft-list"><article><b>01</b><div><strong>Signal Cards</strong><small>Limited prediction moments</small></div></article><article><b>02</b><div><strong>Profile Identity</strong><small>Badges, themes and levels</small></div></article><article><b>03</b><div><strong>Future Utility</strong><small>Rewards for active users</small></div></article></div>
+          <button class="primary full" id="notifyNft">Notify me at launch</button><small>No NFT sale is active. Product preview only.</small>
+        </div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="Primary navigation">
+        <button class="active" data-nav="home"><span>H</span><small>Home</small></button>
+        <button data-nav="demo"><span>D</span><small>Demo</small></button>
+        <button data-nav="market"><span>M</span><small>Market</small></button>
+      </nav>
+    </main>
+
+    <div class="order-sheet" id="marketOrderSheet" aria-hidden="true">
+      <button class="sheet-backdrop" data-close-order aria-label="Close order"></button>
+      <section class="sheet-card">
+        <span class="sheet-handle"></span>
+        <div class="sheet-market"><img id="sheetImage" alt="" /><div><small id="sheetCategory">MARKET</small><h2 id="sheetQuestion">Market question</h2></div></div>
+        <div class="binary-picker" id="marketOutcomePicker"><button class="active yes" data-outcome-index="0"><b id="sheetOutcomeA">YES 50c</b><small>Buy first outcome</small></button><button class="no" data-outcome-index="1"><b id="sheetOutcomeB">NO 50c</b><small>Buy second outcome</small></button></div>
+        <label class="amount-field"><span>AMOUNT</span><div><b>$</b><input id="marketAmount" type="number" min="1" value="100" inputmode="decimal" /></div></label>
+        <div class="amount-chips" data-for="marketAmount"><button data-amount="25">$25</button><button data-amount="50">$50</button><button class="active" data-amount="100">$100</button><button data-amount="250">$250</button></div>
+        <div class="order-details"><p><span>Entry price</span><b id="sheetEntry">$0.50</b></p><p><span>Shares</span><b id="sheetShares">200.00</b></p><p><span>Potential payout</span><b id="sheetPayout">$200.00</b></p><p><span>Potential profit</span><b id="sheetProfit" class="positive">+$100.00</b></p></div>
+        <button class="primary full" id="confirmMarketOrder">Buy YES with Demo Balance</button>
+        <p class="sheet-disclaimer">Paper trade only. The displayed probability is locked as the demo entry price.</p>
+        <button class="sheet-close" data-close-order>Cancel</button>
+      </section>
+    </div>
+
+    <div class="detail-sheet" id="marketDetailSheet" aria-hidden="true">
+      <button class="sheet-backdrop" data-close-detail aria-label="Close market details"></button>
+      <section class="sheet-card detail-card">
+        <span class="sheet-handle"></span>
+        <div class="detail-head"><img id="detailImage" alt="" /><div><small id="detailCategory">MARKET</small><h2 id="detailQuestion">Market question</h2></div></div>
+        <div class="detail-probabilities"><p><span id="detailOutcomeA">YES</span><b id="detailPriceA">50%</b></p><p><span id="detailOutcomeB">NO</span><b id="detailPriceB">50%</b></p></div>
+        <div class="detail-stats"><p><span>Volume</span><b id="detailVolume">$0</b></p><p><span>Liquidity</span><b id="detailLiquidity">$0</b></p><p><span>Closes</span><b id="detailEndDate">--</b></p></div>
+        <div class="rules-block"><p class="eyebrow">MARKET RULES</p><div id="detailDescription">Loading market conditions...</div></div>
+        <div class="resolution-block"><span>Resolution source</span><a id="detailResolution" href="#" target="_blank" rel="noopener noreferrer">View official source</a></div>
+        <div class="detail-actions"><button class="outcome-yes" id="detailBuyA">Buy YES</button><button class="outcome-no" id="detailBuyB">Buy NO</button></div>
+        <a class="polymarket-link" id="detailPolymarketLink" href="https://polymarket.com" target="_blank" rel="noopener noreferrer">Open original market on Polymarket</a>
+        <button class="sheet-close" data-close-detail>Close</button>
+      </section>
+    </div>
+
+    <div class="funds-sheet" id="fundsSheet" aria-hidden="true">
+      <button class="sheet-backdrop" data-close-funds aria-label="Close"></button>
+      <section class="sheet-card funds-card">
+        <span class="sheet-handle"></span><p class="eyebrow">DEMO BALANCE</p><h2>Add virtual funds</h2><p>Choose how much to add to your paper-trading account.</p>
+        <div class="fund-options"><button data-fund="1000">$1,000</button><button class="active" data-fund="5000">$5,000</button><button data-fund="10000">$10,000</button><button data-fund="25000">$25,000</button></div>
+        <label class="amount-field"><span>CUSTOM AMOUNT</span><div><b>$</b><input id="customFundAmount" type="number" min="1" placeholder="Enter amount" inputmode="decimal" /></div></label>
+        <button class="primary full" id="confirmFunds">Add $5,000 to Demo</button><p class="sheet-disclaimer">Virtual funds only. Subscription rules still apply.</p><button class="sheet-close" data-close-funds>Cancel</button>
+      </section>
+    </div>
+
+    <div class="upgrade-sheet" id="upgradeSheet" aria-hidden="true"><button class="sheet-backdrop" data-close-upgrade aria-label="Close"></button><section class="sheet-card small-sheet"><span class="sheet-handle"></span><p class="eyebrow">DEMO ACCESS</p><h2 id="upgradeTitle">Upgrade required</h2><p id="upgradeText">Open Settings and choose a subscription plan.</p><button class="primary full" id="upgradeButton">View subscriptions</button><button class="sheet-close" data-close-upgrade>Not now</button></section></div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="config.js"></script><script src="api.js"></script><script src="app.js"></script>
+  </body>
+</html>
